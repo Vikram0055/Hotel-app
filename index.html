@@ -1,10 +1,41 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hotel App</title>
-<style>:root{--c:#0f5c4d}*{box-sizing:border-box}body{margin:0 auto;max-width:640px;padding:0 14px 90px;font:16px system-ui;background:#f3f6f5;color:#14201d}
-header{background:var(--c);color:#fff;margin:0 -14px 12px;padding:18px 14px;font-size:22px;font-weight:700}
-.box{background:#fff;border-left:5px solid var(--c);padding:10px 12px;margin:10px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}
-button{background:var(--c);color:#fff;border:0;border-radius:6px;padding:9px 14px;margin:2px;font:inherit}input,select,textarea{width:100%;padding:10px;margin:4px 0;font:inherit}
-.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px;display:flex;gap:8px;justify-content:center}dialog{width:92%;max-width:500px;border:0;border-radius:10px}</style>
-<header id="hd">Hotel App</header><main id="m"></main><dialog id="d"></dialog>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--c:#0f5c4d;--g:#c9a45c;--ink:#14231f}*{box-sizing:border-box}
+body{margin:0 auto;max-width:640px;padding:0 16px 110px;font:16px/1.45 Manrope,system-ui,sans-serif;background:#eef1f0;color:var(--ink)}
+header{margin:0 -16px 18px;padding:34px 22px 26px;color:#fff;font:30px/1.2 Marcellus,serif;background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c) 45%,#000));border-bottom:3px solid var(--g);border-radius:0 0 26px 26px;box-shadow:0 10px 24px #0003}
+h2,h3{font-family:Marcellus,serif;font-weight:400}h3{font-size:22px;margin:26px 0 8px;display:flex;align-items:center;gap:12px}h3:after{content:"";flex:1;height:1px;background:var(--g)}
+.box{background:#fff;border-radius:16px;padding:14px 16px;margin:12px 0;box-shadow:0 4px 16px #0f231c12}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0}.box.row{padding:14px 16px;font-weight:600}
+.row>span:last-child{white-space:nowrap}
+button{background:var(--c);color:#fff;border:0;border-radius:12px;padding:12px 18px;margin:4px 3px;font:600 15px Manrope,system-ui;cursor:pointer}
+button:active{transform:scale(.96)}button:focus-visible,input:focus,select:focus,textarea:focus{outline:2px solid var(--g);outline-offset:1px}
+.row span button{width:36px;height:36px;padding:0;border-radius:50%;background:#fff;color:var(--c);border:1.5px solid var(--c);font-size:20px}
+.row span b{display:inline-block;min-width:24px;text-align:center}
+input,select,textarea{width:100%;padding:14px;margin:6px 0;font:inherit;border:1px solid #cfd8d5;border-radius:12px;background:#fff}
+label{display:block;margin-top:10px;font-weight:600}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;background:#fffffff0;box-shadow:0 -6px 20px #0002}
+.bar button{flex:1;max-width:300px;padding:15px}
+dialog{width:92%;max-width:500px;border:0;border-radius:22px;padding:22px;box-shadow:0 20px 60px #0006}dialog::backdrop{background:#0009}
+#t{position:fixed;left:16px;right:16px;top:16px;max-width:500px;margin:auto;padding:14px 18px;border-radius:14px;background:var(--ink);color:#fff;border-left:5px solid var(--g);z-index:9}#t:empty{display:none}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;background:#1a8f3c}.dot.n{background:#b3261e}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats .box{margin:0}.stats b{display:block;font:26px Marcellus,serif}small{color:#5c6b66}.late{border:2px solid #b3261e}
+body{background:#f6f7f9;--ink:#171a1f}
+header{position:relative;overflow:hidden;padding:40px 24px 46px;font-size:32px;margin-bottom:0}
+header:after{content:"";position:absolute;right:-50px;top:-60px;width:190px;height:190px;border-radius:50%;border:28px solid #ffffff14}
+main{display:block;position:relative;margin-top:-22px}
+main>input:first-child,main>.stats:first-child{margin-top:0}
+input,select{box-shadow:0 6px 18px #1018280d;border-color:#e6e8ec}
+.box{border:1px solid #eef0f3;border-radius:20px;box-shadow:0 8px 24px #1018280f}
+.chips{position:sticky;top:0;z-index:2;display:flex;gap:8px;overflow-x:auto;padding:10px 0;background:#f6f7f9;scrollbar-width:none}
+.chips button{flex:none;border-radius:30px;background:#fff;color:var(--ink);border:1px solid #e2e5ea;padding:9px 16px;margin:0}
+h3{scroll-margin-top:70px}
+.box.row.dish{padding:12px;gap:12px}.dish[hidden]{display:none}
+.pic{flex:none;width:76px;height:76px;border-radius:16px;object-fit:cover;display:grid;place-items:center;color:var(--c);font:32px Marcellus,serif;background:color-mix(in srgb,var(--c) 12%,#fff)}
+.info{flex:1;min-width:0;font-weight:800}.info em{display:block;margin-top:4px;font-style:normal;color:var(--c);font-size:17px}
+.row span.step{display:flex;align-items:center;background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:30px;padding:3px}
+.row .step button{width:32px;height:32px;border:0;margin:0;box-shadow:0 2px 6px #0002}
+.bar{border-radius:24px 24px 0 0}.bar button{border-radius:16px;font-size:16px}
+.stats .box{background:linear-gradient(150deg,#fff,color-mix(in srgb,var(--c) 10%,#fff))}
+</style>
+<div id="t" role="status"></div><header id="hd">Hotel App</header><main id="m"></main><dialog id="d"></dialog>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -15,27 +46,36 @@ firebase.initializeApp(cfg);const db=firebase.firestore(),auth=firebase.auth();
 const $=s=>document.querySelector(s),m=$('#m'),d=$('#d'),Q=new URLSearchParams(location.search);
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rid=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
+window.alert=x=>{const t=document.getElementById('t');t.textContent=x;clearTimeout(t.x);t.x=setTimeout(()=>t.textContent='',3500)};
 window.onunhandledrejection=x=>alert('Nahi hua: '+x.reason.message);
 let me,hid,H,tables=[],orders={},cart={},table='',view='',subs=[],ref;
 const stop=()=>{subs.forEach(f=>f());subs=[];orders={}};
 const theme=()=>{document.documentElement.style.setProperty('--c',H.color);$('#hd').textContent=H.name};
 const item=i=>({...(H.menu[i.id]||{name:'?',price:0}),q:Math.min(50,Math.max(0,Math.floor(i.q)||0))});
+const isCall=o=>o.items[0]?.id==='_c';
 const total=os=>os.reduce((a,o)=>a+o.items.map(item).reduce((b,i)=>b+i.q*i.price,0),0);
-const lines=o=>o.items.map(item).map(i=>`<div class=row><span>${i.q} × ${e(i.name)}</span><span>₹${i.q*i.price}</span></div>`).join('');
-function menuHTML(){const l=Object.entries(H.menu).filter(([,x])=>!x.off);return [...new Set(l.map(([,x])=>x.cat))].map(c=>`<h3>${e(c)}</h3>`+l.filter(([,x])=>x.cat===c).map(([id,x])=>`<div class="box row"><span>${e(x.name)}<br>₹${x.price}</span><span><button onclick="qty('${id}',-1)">−</button> <b id="q${id}">${cart[id]||0}</b> <button onclick="qty('${id}',1)">+</button></span></div>`).join('')).join('')}
-function qty(id,n){cart[id]=Math.min(50,Math.max(0,(cart[id]||0)+n));$('#q'+id).textContent=cart[id]}
+const lines=o=>isCall(o)?'':o.items.map(item).map(i=>`<div class=row><span>${i.q} × ${e(i.name)}</span><span>₹${i.q*i.price}</span></div>`).join('')+note(o);
+const note=o=>o.items[0]?.note&&!isCall(o)?`<small>Note: ${e(o.items[0].note)}</small>`:'';
+const tax=x=>Math.round(x*(+H.gst||0)/100);
+function menuHTML(){const l=Object.entries(H.menu).filter(([,x])=>!x.off&&!x.out);const cats=[...new Set(l.map(([,x])=>x.cat))];return `<input placeholder="🔍 Dish khojein" oninput="find(this.value)"><button onclick="find('',this)">Sirf veg</button><div class=chips>${cats.map((c,i)=>`<button onclick="document.getElementById('cat${i}').scrollIntoView({behavior:'smooth'})">${e(c)}</button>`).join('')}</div>`+cats.map((c,i)=>`<h3 id=cat${i}>${e(c)}</h3>`+l.filter(([,x])=>x.cat===c).map(([id,x])=>`<div class="box row dish" data-n="${e(x.name.toLowerCase())}" data-v="${x.nv?0:1}">${x.img?`<img class=pic src="${e(x.img)}" alt="" loading=lazy>`:`<div class=pic>${e(x.name[0])}</div>`}<span class=info><i class="dot${x.nv?' n':''}"></i>${e(x.name)}<em>₹${x.price}</em></span><span class=step><button onclick="qty('${id}',-1)">−</button> <b id="q${id}">${cart[id]||0}</b> <button onclick="qty('${id}',1)">+</button></span></div>`).join('')).join('')+'<input id=note maxlength=100 placeholder="Kitchen ke liye note (jaise: kam teekha)">'}
+let veg=false,text='';
+function find(t,b){if(b){veg=!veg;b.textContent=veg?'Sab dikhayein':'Sirf veg'}else text=t.toLowerCase();document.querySelectorAll('.dish').forEach(x=>x.hidden=!x.dataset.n.includes(text)||(veg&&x.dataset.v==='0'))}
+function qty(id,n){cart[id]=Math.min(50,Math.max(0,(cart[id]||0)+n));$('#q'+id).textContent=cart[id];count()}
+const count=()=>{const b=$('#ob');if(b){const t=total([{items:items()}]);b.textContent=t?'Order bhejein, ₹'+t:'Order bhejein'}}
 const items=()=>Object.entries(cart).filter(([,q])=>q).map(([id,q])=>({id,q}));
-const clear=()=>{Object.keys(cart).forEach(id=>$('#q'+id)&&($('#q'+id).textContent=0));cart={}};
-async function send(key,by){if(!items().length)throw Error('Koi item chuniye');await ref.collection('tables').doc(key).collection('orders').add({items:items(),by,status:'Naya',paid:false,time:Date.now()})}
+const clear=()=>{Object.keys(cart).forEach(id=>$('#q'+id)&&($('#q'+id).textContent=0));cart={};count()};
+async function send(key,by,list=items()){if(!list.length)throw Error('Koi item chuniye');const n=$('#note');if(n&&n.value&&list[0].id!=='_c')list[0].note=n.value.slice(0,100);await ref.collection('tables').doc(key).collection('orders').add({items:list,by,status:'Naya',paid:false,time:Date.now()})}
 /* customer */
 async function customer(){ref=db.doc('hotels/'+Q.get('h'));const [h,t]=await Promise.all([ref.get(),ref.collection('tables').doc(Q.get('k')).get()]);
  if(!h.exists||!t.exists){m.textContent='QR code sahi nahi hai';return}H=h.data();theme();$('#hd').textContent+=' – Table '+t.data().n;
- m.innerHTML=`<input id=nm placeholder="Aapka naam"><input id=ph type=tel placeholder="Mobile number">${menuHTML()}<div class=bar><button onclick=place()>Order bhejein</button><button onclick=bill()>Bill dekhein</button></div>`;
+ m.innerHTML=`<input id=nm placeholder="Aapka naam"><input id=ph type=tel placeholder="Mobile number">${menuHTML()}<div class=bar><button id=ob onclick=place()>Order bhejein</button><button onclick=bill()>Bill dekhein</button></div>`;
  ref.collection('tables').doc(t.id).collection('orders').where('paid','==',false).onSnapshot(s=>{orders.c=s.docs.map(x=>x.data());d.open&&bill()})}
-async function place(){await send(Q.get('k'),'Customer');if($('#nm').value||$('#ph').value)await ref.collection('customers').add({name:$('#nm').value.slice(0,40),phone:$('#ph').value.slice(0,15),time:Date.now()});clear();bill()}
-function bill(){const o=orders.c||[];d.innerHTML=`<h2>Aapka bill</h2>${o.map(x=>lines(x)+`<small>${e(x.status)}</small>`).join('')||'Abhi koi order nahi'}<h3>Total ₹${total(o)}</h3><button onclick=d.close()>Band karein</button>`;d.open||d.showModal()}
+async function place(){await send(Q.get('k'),'Customer');if($('#nm').value||$('#ph').value)await ref.collection('customers').add({name:$('#nm').value.slice(0,40),phone:$('#ph').value.slice(0,15),time:Date.now()});clear();$('#note').value='';bill()}
+async function call(t){await send(Q.get('k'),'Customer',[{id:'_c',q:0,note:t}]);d.close();alert('Staff ko bata diya gaya')}
+const step={'Naya':'● ○ ○ ○ Order mila','Ban raha hai':'● ● ○ ○ Ban raha hai','Ready':'● ● ● ○ Taiyar hai','Serve ho gaya':'● ● ● ● Serve ho gaya'};
+function bill(){const o=(orders.c||[]).filter(x=>!isCall(x)),sub=total(o),g=tax(sub),t=sub+g;d.innerHTML=`<h2>Aapka bill</h2>${o.map(x=>lines(x)+`<div><small>${step[x.status]||''}</small></div>`).join('')||'Abhi koi order nahi'}<hr>${H.gst?`<div class=row><span>GST ${e(H.gst)}%</span><span>₹${g}</span></div>`:''}<h3>Total ₹${t}</h3>${H.upi&&t?`<a href="upi://pay?pa=${encodeURIComponent(H.upi)}&pn=${encodeURIComponent(H.name)}&am=${t}&cu=INR"><button>UPI se pay karein</button></a><p><small>Pay karne ke baad staff ko dikhayein.</small></p>`:''}<button onclick="call('Waiter bulaya')">Waiter bulayein</button><button onclick="call('Bill maanga')">Bill mangayein</button><button onclick=d.close()>Band karein</button>`;d.open||d.showModal()}
 /* staff */
-function login(){stop();view='';$('#hd').textContent='Staff login';m.innerHTML=`<input id=em type=email placeholder="Email"><input id=pw type=password placeholder="Password"><button onclick="auth.signInWithEmailAndPassword($('#em').value.trim(),$('#pw').value)">Login</button>`}
+function login(){stop();view='';$('#hd').textContent='Staff login';m.innerHTML=`<div class=box><h2>Swagat hai</h2><input id=em type=email placeholder="Email"><input id=pw type=password placeholder="Password"><button onclick="auth.signInWithEmailAndPassword($('#em').value.trim(),$('#pw').value)" style="width:100%">Login</button></div>`}
 const out='<p><button onclick="auth.signOut()">Logout</button></p>';
 async function start(u){
  if((await db.doc('admins/'+u.uid).get()).exists){me={role:'admin'};return admin()}
@@ -46,30 +86,38 @@ async function addHotel(){const r=db.collection('hotels').doc();await r.set({nam
 async function openHotel(id){stop();hid=id;ref=db.doc('hotels/'+id);view=me.role==='admin'?'manager':me.role;table='';cart={};
  H=(await ref.get()).data();theme();
  tables=(await ref.collection('tables').orderBy('n').get()).docs.map(x=>({key:x.id,n:x.data().n}));draw();
- tables.forEach(t=>subs.push(ref.collection('tables').doc(t.key).collection('orders').where('paid','==',false).onSnapshot(s=>{orders[t.key]=s.docs.map(x=>({...x.data(),ref:x.ref}));if(view==='chef'||view==='manager')draw();if(view==='waiter')ready()})))}
+ tables.forEach(t=>subs.push(ref.collection('tables').doc(t.key).collection('orders').where('paid','==',false).onSnapshot(s=>{if(orders[t.key]&&s.docChanges().some(c=>c.type==='added'))beep();orders[t.key]=s.docs.map(x=>({...x.data(),ref:x.ref}));if(view==='chef'||view==='manager')draw();if(view==='waiter')ready()})))}
 const all=()=>tables.flatMap(t=>(orders[t.key]||[]).map(o=>({...o,t}))).sort((a,b)=>a.time-b.time);
 const act=(k,id,status)=>ref.collection('tables').doc(k).collection('orders').doc(id).update({status});
 const card=o=>`<button onclick="act('${o.t.key}','${o.ref.id}',`;
-function ready(){const r=$('#rd');if(r)r.innerHTML=all().filter(o=>o.status==='Ready').map(o=>`<div class="box row">Table ${o.t.n} ready${card(o)}'Serve ho gaya')">Serve ho gaya</button></div>`).join('')}
+const mins=o=>Math.floor((Date.now()-o.time)/60000);
+function ready(){const r=$('#rd');if(r)r.innerHTML=all().filter(o=>o.status==='Ready'||(isCall(o)&&o.status==='Naya')).map(o=>`<div class="box row late"><span>Table ${o.t.n}: ${isCall(o)?e(o.items[0].note):'order ready'}</span>${card(o)}'Serve ho gaya')">Ho gaya</button></div>`).join('')}
 function draw(){let h=me.role==='admin'?'<button onclick=admin()>Saare hotels</button>':'';
- if(view==='chef')h+=all().filter(o=>o.status==='Naya'||o.status==='Ban raha hai').map(o=>`<div class=box><b>Table ${o.t.n}</b> (${o.status})${o.items.map(item).map(i=>`<div>${i.q} × ${e(i.name)}</div>`).join('')}${card(o)}'Ban raha hai')">Banana shuru</button>${card(o)}'Ready')">Ready</button></div>`).join('')||'<p>Naya order yahan dikhega.</p>';
- if(view==='waiter')h+=`<div id=rd></div><select onchange="table=this.value"><option value="">Table chuniye</option>${tables.map(t=>`<option value=${t.key}>${t.n}</option>`).join('')}</select>${menuHTML()}<div class=bar><button onclick=add()>Table ke bill mein jodein</button></div>`;
- if(view==='manager')h+='<button onclick=settings()>Edit app</button><button onclick=qrs()>QR codes</button><button onclick=report()>Sale aur customers</button>'+tables.map(t=>{const os=orders[t.key]||[];return os.length?`<div class=box><b>Table ${t.n}</b>${os.map(o=>`<div>${e(o.by)}, ${e(o.status)} <button onclick="cancel('${t.key}','${o.ref.id}')">Cancel</button></div>${lines(o)}`).join('')}<h3>Total ₹${total(os)}</h3><button onclick="pay('${t.key}')">Payment mil gaya</button></div>`:''}).join('');
+ if(view==='chef')h+=all().filter(o=>!isCall(o)&&(o.status==='Naya'||o.status==='Ban raha hai')).map(o=>`<div class="box${mins(o)>=15?' late':''}"><b>Table ${o.t.n}</b> <small>${mins(o)} min, ${e(o.status)}</small>${o.items.map(item).map(i=>`<div>${i.q} × ${e(i.name)}</div>`).join('')}${note(o)}<div>${card(o)}'Ban raha hai')">Banana shuru</button>${card(o)}'Ready')">Ready</button></div></div>`).join('')||'<p>Naya order yahan dikhega.</p>';
+ if(view==='waiter')h+=`<div id=rd></div><select onchange="table=this.value"><option value="">Table chuniye</option>${tables.map(t=>`<option value=${t.key} ${t.key===table?'selected':''}>${t.n}</option>`).join('')}</select>${menuHTML()}<div class=bar><button onclick=add()>Table ke bill mein jodein</button></div>`;
+ if(view==='manager'){const busy=tables.filter(t=>orders[t.key]?.length);
+  h+=`<div class=stats><div class=box><small>Bhare table</small><b>${busy.length}/${tables.length}</b></div><div class=box><small>Khula bill</small><b>₹${total(all())}</b></div></div><button onclick=settings()>Edit app</button><button onclick=qrs()>QR codes</button><button onclick=report()>Sale report</button><div id=rd></div>`+busy.map(t=>{const os=orders[t.key];return `<div class=box><b>Table ${t.n}</b>${os.filter(o=>!isCall(o)).map(o=>`<div><small>${e(o.by)}, ${e(o.status)}</small> <button onclick="cancel('${t.key}','${o.ref.id}')">Cancel</button></div>${lines(o)}`).join('')}<h3>₹${total(os)+tax(total(os))}</h3><button onclick="pay('${t.key}')">Bill band karein</button></div>`}).join('')}
  m.innerHTML=h+out;ready()}
 async function add(){if(!table)throw Error('Table chuniye');await send(table,'Waiter');clear();alert('Bill mein jud gaya')}
 function cancel(k,id){confirm('Order cancel karein?')&&ref.collection('tables').doc(k).collection('orders').doc(id).delete()}
-async function pay(k){const os=orders[k],t=tables.find(t=>t.key===k);if(!confirm('Table '+t.n+' ka bill band karein?'))return;const b=db.batch();b.set(ref.collection('sales').doc(),{table:t.n,total:total(os),time:Date.now()});os.forEach(o=>b.update(o.ref,{paid:true}));await b.commit()}
-async function report(){view='rep';const get=async c=>(await ref.collection(c).orderBy('time','desc').limit(100).get()).docs.map(x=>x.data());const [s,c]=await Promise.all([get('sales'),get('customers')]);const date=t=>new Date(t).toLocaleString('en-IN');
- m.innerHTML=`<button onclick="openHotel(hid)">Wapas</button><h3>Pichhle ${s.length} bill: ₹${s.reduce((a,x)=>a+x.total,0)}</h3>${s.map(x=>`<div>${date(x.time)}, Table ${x.table}: ₹${x.total}</div>`).join('')}<h3>Customers</h3>${c.map(x=>`<div>${e(x.name)} ${e(x.phone)}</div>`).join('')}`}
-function settings(){view='set';m.innerHTML=`<button onclick="openHotel(hid)">Wapas</button><label>Hotel naam<input id=name value="${e(H.name)}"></label><label>Color<input id=color type=color value="${e(H.color)}"></label><label>Tables<input id=count type=number value=${tables.length}></label><label>Menu (har line: naam, price, category)<textarea id=menu rows=8 placeholder="Paneer Tikka, 220, Starter">${e(Object.values(H.menu).filter(x=>!x.off).map(x=>[x.name,x.price,x.cat].join(', ')).join('\n'))}</textarea></label><button onclick=keep()>Save karein</button>`+
+function pay(k){const t=tables.find(t=>t.key===k),sub=total(orders[k]);d.innerHTML=`<h2>Table ${t.n}: ₹${sub+tax(sub)}</h2><label>Discount ₹<input id=disc type=number min=0 value=0></label><button onclick="done('${k}','Cash')">Cash mila</button><button onclick="done('${k}','UPI')">UPI mila</button><button onclick=d.close()>Wapas</button>`;d.showModal()}
+async function done(k,method){const os=orders[k],t=tables.find(t=>t.key===k),sub=total(os),disc=Math.min(sub,Math.max(0,+$('#disc').value||0)),sum=sub-disc+tax(sub-disc);d.close();
+ const its=os.filter(o=>!isCall(o)).flatMap(o=>o.items.map(item)).map(i=>({name:i.name,q:i.q}));
+ const b=db.batch();b.set(ref.collection('sales').doc(),{table:t.n,total:sum,disc,method,items:its,time:Date.now()});os.forEach(o=>b.update(o.ref,{paid:true}));await b.commit();alert('Bill band, ₹'+sum)}
+async function report(){view='rep';const get=async c=>(await ref.collection(c).orderBy('time','desc').limit(200).get()).docs.map(x=>x.data());const [s,c]=await Promise.all([get('sales'),get('customers')]);const date=t=>new Date(t).toLocaleString('en-IN');
+ const add=l=>l.reduce((a,x)=>a+x.total,0),today=s.filter(x=>new Date(x.time).toDateString()===new Date().toDateString()),top={};s.forEach(x=>(x.items||[]).forEach(i=>top[i.name]=(top[i.name]||0)+i.q));
+ m.innerHTML=`<button onclick="openHotel(hid)">Wapas</button><div class=stats>${[['Aaj ki sale','₹'+add(today)],['Aaj ke bill',today.length],['Aaj cash','₹'+add(today.filter(x=>x.method==='Cash'))],['Aaj UPI','₹'+add(today.filter(x=>x.method==='UPI'))]].map(([a,b])=>`<div class=box><small>${a}</small><b>${b}</b></div>`).join('')}</div><h3>Sabse zyada bika</h3>${Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,q])=>`<div class=row><span>${e(n)}</span><b>${q}</b></div>`).join('')}<h3>Bill</h3>${s.map(x=>`<div class=row><span>Table ${x.table}<br><small>${date(x.time)}</small></span><b>₹${x.total}</b></div>`).join('')}<h3>Customers</h3>${c.map(x=>`<div>${e(x.name)} ${e(x.phone)}</div>`).join('')}`}
+function settings(){view='set';m.innerHTML=`<button onclick="openHotel(hid)">Wapas</button><label>Hotel naam<input id=name value="${e(H.name)}"></label><label>Color<input id=color type=color value="${e(H.color)}"></label><label>Tables<input id=count type=number value=${tables.length}></label><label>GST %<input id=gst type=number value="${e(H.gst||0)}"></label><label>UPI ID<input id=upi value="${e(H.upi||'')}" placeholder="name@bank"></label><label>Menu (naam, price, category, nonveg, band, photo link)<textarea id=menu rows=8 placeholder="Paneer Tikka, 220, Starter">${e(Object.values(H.menu).filter(x=>!x.off).map(x=>[x.name,x.price,x.cat,x.nv&&'nonveg',x.out&&'band',x.img].filter(Boolean).join(', ')).join('\n'))}</textarea></label><button onclick=keep()>Save karein</button>`+
  (me.role==='admin'?`<h3>Staff account banayein</h3><input id=se type=email placeholder=Email><input id=sp placeholder="Password (8+ akshar)"><select id=sr><option>manager</option><option>waiter</option><option>chef</option></select><button onclick=staff()>Account banayein</button>`:'')}
 async function keep(){const menu={};for(const [id,x] of Object.entries(H.menu))menu[id]={...x,off:true};
- $('#menu').value.split('\n').filter(l=>l.trim()).forEach(l=>{const [name,price,cat]=l.split(',').map(x=>x.trim());if(!name||!(+price>0))throw Error('Menu line galat: '+l);const old=Object.keys(H.menu).find(k=>H.menu[k].name===name);menu[old||rid()]={name,price:+price,cat:cat||'Other'}});
- await ref.update({name:$('#name').value,color:$('#color').value,menu});
+ $('#menu').value.split('\n').filter(l=>l.trim()).forEach(l=>{const [name,price,cat,...f]=l.split(',').map(x=>x.trim());if(!name||!(+price>0))throw Error('Menu line galat: '+l);const old=Object.keys(H.menu).find(k=>H.menu[k].name===name);menu[old||rid()]={name,price:+price,cat:cat||'Other',nv:f.includes('nonveg'),out:f.includes('band'),img:f.find(v=>v.startsWith('https://'))||''}});
+ await ref.update({name:$('#name').value,color:$('#color').value,gst:Math.min(28,Math.max(0,+$('#gst').value||0)),upi:$('#upi').value.trim(),menu});
  const n=Math.min(100,Math.max(1,+$('#count').value||1));
  for(let i=tables.length+1;i<=n;i++)await ref.collection('tables').doc(rid()).set({n:i});
  for(const t of tables.filter(t=>t.n>n))await ref.collection('tables').doc(t.key).delete();openHotel(hid)}
 async function staff(){if($('#sp').value.length<8)throw Error('Password chhota hai');const a=firebase.apps.find(a=>a.name==='s')||firebase.initializeApp(cfg,'s');const u=await a.auth().createUserWithEmailAndPassword($('#se').value.trim(),$('#sp').value);await db.doc('users/'+u.user.uid).set({role:$('#sr').value,hotel:hid});await a.auth().signOut();alert('Account ban gaya')}
 function qrs(){view='qr';m.innerHTML='<button onclick="openHotel(hid)">Wapas</button><p>Screenshot lekar print karein.</p>'+tables.map(t=>`<div class=box><b>Table ${t.n}</b><div id=qr${t.n}></div></div>`).join('');tables.forEach(t=>new QRCode($('#qr'+t.n),{text:`${location.origin}${location.pathname}?h=${hid}&k=${t.key}`,width:220,height:220}))}
+function beep(){navigator.vibrate?.(300);try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();o.stop(a.currentTime+.3)}catch{}alert('Naya order ya call aaya')}
+setInterval(()=>view==='chef'&&draw(),30000);
 Q.get('k')?customer():auth.onAuthStateChanged(u=>u?start(u):login());
 </script>
