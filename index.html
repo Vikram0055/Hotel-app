@@ -1,0 +1,75 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hotel App</title>
+<style>:root{--c:#0f5c4d}*{box-sizing:border-box}body{margin:0 auto;max-width:640px;padding:0 14px 90px;font:16px system-ui;background:#f3f6f5;color:#14201d}
+header{background:var(--c);color:#fff;margin:0 -14px 12px;padding:18px 14px;font-size:22px;font-weight:700}
+.box{background:#fff;border-left:5px solid var(--c);padding:10px 12px;margin:10px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}
+button{background:var(--c);color:#fff;border:0;border-radius:6px;padding:9px 14px;margin:2px;font:inherit}input,select,textarea{width:100%;padding:10px;margin:4px 0;font:inherit}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px;display:flex;gap:8px;justify-content:center}dialog{width:92%;max-width:500px;border:0;border-radius:10px}</style>
+<header id="hd">Hotel App</header><main id="m"></main><dialog id="d"></dialog>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const cfg={apiKey:"AIzaSyAacPxXp5Hk9c42E_yiVOC1JtIRl77Bzr0",authDomain:"web-app-69964.firebaseapp.com",projectId:"web-app-69964",appId:"1:51908401229:web:96cdaec2f8e873a7ebe404"};
+firebase.initializeApp(cfg);const db=firebase.firestore(),auth=firebase.auth();
+const $=s=>document.querySelector(s),m=$('#m'),d=$('#d'),Q=new URLSearchParams(location.search);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rid=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
+window.onunhandledrejection=x=>alert('Nahi hua: '+x.reason.message);
+let me,hid,H,tables=[],orders={},cart={},table='',view='',subs=[],ref;
+const stop=()=>{subs.forEach(f=>f());subs=[];orders={}};
+const theme=()=>{document.documentElement.style.setProperty('--c',H.color);$('#hd').textContent=H.name};
+const item=i=>({...(H.menu[i.id]||{name:'?',price:0}),q:Math.min(50,Math.max(0,Math.floor(i.q)||0))});
+const total=os=>os.reduce((a,o)=>a+o.items.map(item).reduce((b,i)=>b+i.q*i.price,0),0);
+const lines=o=>o.items.map(item).map(i=>`<div class=row><span>${i.q} × ${e(i.name)}</span><span>₹${i.q*i.price}</span></div>`).join('');
+function menuHTML(){const l=Object.entries(H.menu).filter(([,x])=>!x.off);return [...new Set(l.map(([,x])=>x.cat))].map(c=>`<h3>${e(c)}</h3>`+l.filter(([,x])=>x.cat===c).map(([id,x])=>`<div class="box row"><span>${e(x.name)}<br>₹${x.price}</span><span><button onclick="qty('${id}',-1)">−</button> <b id="q${id}">${cart[id]||0}</b> <button onclick="qty('${id}',1)">+</button></span></div>`).join('')).join('')}
+function qty(id,n){cart[id]=Math.min(50,Math.max(0,(cart[id]||0)+n));$('#q'+id).textContent=cart[id]}
+const items=()=>Object.entries(cart).filter(([,q])=>q).map(([id,q])=>({id,q}));
+const clear=()=>{Object.keys(cart).forEach(id=>$('#q'+id)&&($('#q'+id).textContent=0));cart={}};
+async function send(key,by){if(!items().length)throw Error('Koi item chuniye');await ref.collection('tables').doc(key).collection('orders').add({items:items(),by,status:'Naya',paid:false,time:Date.now()})}
+/* customer */
+async function customer(){ref=db.doc('hotels/'+Q.get('h'));const [h,t]=await Promise.all([ref.get(),ref.collection('tables').doc(Q.get('k')).get()]);
+ if(!h.exists||!t.exists){m.textContent='QR code sahi nahi hai';return}H=h.data();theme();$('#hd').textContent+=' – Table '+t.data().n;
+ m.innerHTML=`<input id=nm placeholder="Aapka naam"><input id=ph type=tel placeholder="Mobile number">${menuHTML()}<div class=bar><button onclick=place()>Order bhejein</button><button onclick=bill()>Bill dekhein</button></div>`;
+ ref.collection('tables').doc(t.id).collection('orders').where('paid','==',false).onSnapshot(s=>{orders.c=s.docs.map(x=>x.data());d.open&&bill()})}
+async function place(){await send(Q.get('k'),'Customer');if($('#nm').value||$('#ph').value)await ref.collection('customers').add({name:$('#nm').value.slice(0,40),phone:$('#ph').value.slice(0,15),time:Date.now()});clear();bill()}
+function bill(){const o=orders.c||[];d.innerHTML=`<h2>Aapka bill</h2>${o.map(x=>lines(x)+`<small>${e(x.status)}</small>`).join('')||'Abhi koi order nahi'}<h3>Total ₹${total(o)}</h3><button onclick=d.close()>Band karein</button>`;d.open||d.showModal()}
+/* staff */
+function login(){stop();view='';$('#hd').textContent='Staff login';m.innerHTML=`<input id=em type=email placeholder="Email"><input id=pw type=password placeholder="Password"><button onclick="auth.signInWithEmailAndPassword($('#em').value.trim(),$('#pw').value)">Login</button>`}
+const out='<p><button onclick="auth.signOut()">Logout</button></p>';
+async function start(u){
+ if((await db.doc('admins/'+u.uid).get()).exists){me={role:'admin'};return admin()}
+ const p=(await db.doc('users/'+u.uid).get()).data();if(!p){alert('Is account ko koi role nahi mila');return auth.signOut()}me=p;openHotel(p.hotel)}
+async function admin(){stop();view='';$('#hd').textContent='Admin';const l=(await db.collection('hotels').get()).docs;
+ m.innerHTML=l.map(x=>`<div class="box row">${e(x.data().name)}<button onclick="openHotel('${x.id}')">Kholein</button></div>`).join('')+`<input id=hn placeholder="Naye hotel ka naam"><button onclick=addHotel()>Hotel jodein</button>`+out}
+async function addHotel(){const r=db.collection('hotels').doc();await r.set({name:$('#hn').value||'Naya Hotel',color:'#0f5c4d',menu:{}});for(let n=1;n<=4;n++)await r.collection('tables').doc(rid()).set({n});admin()}
+async function openHotel(id){stop();hid=id;ref=db.doc('hotels/'+id);view=me.role==='admin'?'manager':me.role;table='';cart={};
+ H=(await ref.get()).data();theme();
+ tables=(await ref.collection('tables').orderBy('n').get()).docs.map(x=>({key:x.id,n:x.data().n}));draw();
+ tables.forEach(t=>subs.push(ref.collection('tables').doc(t.key).collection('orders').where('paid','==',false).onSnapshot(s=>{orders[t.key]=s.docs.map(x=>({...x.data(),ref:x.ref}));if(view==='chef'||view==='manager')draw();if(view==='waiter')ready()})))}
+const all=()=>tables.flatMap(t=>(orders[t.key]||[]).map(o=>({...o,t}))).sort((a,b)=>a.time-b.time);
+const act=(k,id,status)=>ref.collection('tables').doc(k).collection('orders').doc(id).update({status});
+const card=o=>`<button onclick="act('${o.t.key}','${o.ref.id}',`;
+function ready(){const r=$('#rd');if(r)r.innerHTML=all().filter(o=>o.status==='Ready').map(o=>`<div class="box row">Table ${o.t.n} ready${card(o)}'Serve ho gaya')">Serve ho gaya</button></div>`).join('')}
+function draw(){let h=me.role==='admin'?'<button onclick=admin()>Saare hotels</button>':'';
+ if(view==='chef')h+=all().filter(o=>o.status==='Naya'||o.status==='Ban raha hai').map(o=>`<div class=box><b>Table ${o.t.n}</b> (${o.status})${o.items.map(item).map(i=>`<div>${i.q} × ${e(i.name)}</div>`).join('')}${card(o)}'Ban raha hai')">Banana shuru</button>${card(o)}'Ready')">Ready</button></div>`).join('')||'<p>Naya order yahan dikhega.</p>';
+ if(view==='waiter')h+=`<div id=rd></div><select onchange="table=this.value"><option value="">Table chuniye</option>${tables.map(t=>`<option value=${t.key}>${t.n}</option>`).join('')}</select>${menuHTML()}<div class=bar><button onclick=add()>Table ke bill mein jodein</button></div>`;
+ if(view==='manager')h+='<button onclick=settings()>Edit app</button><button onclick=qrs()>QR codes</button><button onclick=report()>Sale aur customers</button>'+tables.map(t=>{const os=orders[t.key]||[];return os.length?`<div class=box><b>Table ${t.n}</b>${os.map(o=>`<div>${e(o.by)}, ${e(o.status)} <button onclick="cancel('${t.key}','${o.ref.id}')">Cancel</button></div>${lines(o)}`).join('')}<h3>Total ₹${total(os)}</h3><button onclick="pay('${t.key}')">Payment mil gaya</button></div>`:''}).join('');
+ m.innerHTML=h+out;ready()}
+async function add(){if(!table)throw Error('Table chuniye');await send(table,'Waiter');clear();alert('Bill mein jud gaya')}
+function cancel(k,id){confirm('Order cancel karein?')&&ref.collection('tables').doc(k).collection('orders').doc(id).delete()}
+async function pay(k){const os=orders[k],t=tables.find(t=>t.key===k);if(!confirm('Table '+t.n+' ka bill band karein?'))return;const b=db.batch();b.set(ref.collection('sales').doc(),{table:t.n,total:total(os),time:Date.now()});os.forEach(o=>b.update(o.ref,{paid:true}));await b.commit()}
+async function report(){view='rep';const get=async c=>(await ref.collection(c).orderBy('time','desc').limit(100).get()).docs.map(x=>x.data());const [s,c]=await Promise.all([get('sales'),get('customers')]);const date=t=>new Date(t).toLocaleString('en-IN');
+ m.innerHTML=`<button onclick="openHotel(hid)">Wapas</button><h3>Pichhle ${s.length} bill: ₹${s.reduce((a,x)=>a+x.total,0)}</h3>${s.map(x=>`<div>${date(x.time)}, Table ${x.table}: ₹${x.total}</div>`).join('')}<h3>Customers</h3>${c.map(x=>`<div>${e(x.name)} ${e(x.phone)}</div>`).join('')}`}
+function settings(){view='set';m.innerHTML=`<button onclick="openHotel(hid)">Wapas</button><label>Hotel naam<input id=name value="${e(H.name)}"></label><label>Color<input id=color type=color value="${e(H.color)}"></label><label>Tables<input id=count type=number value=${tables.length}></label><label>Menu (har line: naam, price, category)<textarea id=menu rows=8 placeholder="Paneer Tikka, 220, Starter">${e(Object.values(H.menu).filter(x=>!x.off).map(x=>[x.name,x.price,x.cat].join(', ')).join('\n'))}</textarea></label><button onclick=keep()>Save karein</button>`+
+ (me.role==='admin'?`<h3>Staff account banayein</h3><input id=se type=email placeholder=Email><input id=sp placeholder="Password (8+ akshar)"><select id=sr><option>manager</option><option>waiter</option><option>chef</option></select><button onclick=staff()>Account banayein</button>`:'')}
+async function keep(){const menu={};for(const [id,x] of Object.entries(H.menu))menu[id]={...x,off:true};
+ $('#menu').value.split('\n').filter(l=>l.trim()).forEach(l=>{const [name,price,cat]=l.split(',').map(x=>x.trim());if(!name||!(+price>0))throw Error('Menu line galat: '+l);const old=Object.keys(H.menu).find(k=>H.menu[k].name===name);menu[old||rid()]={name,price:+price,cat:cat||'Other'}});
+ await ref.update({name:$('#name').value,color:$('#color').value,menu});
+ const n=Math.min(100,Math.max(1,+$('#count').value||1));
+ for(let i=tables.length+1;i<=n;i++)await ref.collection('tables').doc(rid()).set({n:i});
+ for(const t of tables.filter(t=>t.n>n))await ref.collection('tables').doc(t.key).delete();openHotel(hid)}
+async function staff(){if($('#sp').value.length<8)throw Error('Password chhota hai');const a=firebase.apps.find(a=>a.name==='s')||firebase.initializeApp(cfg,'s');const u=await a.auth().createUserWithEmailAndPassword($('#se').value.trim(),$('#sp').value);await db.doc('users/'+u.user.uid).set({role:$('#sr').value,hotel:hid});await a.auth().signOut();alert('Account ban gaya')}
+function qrs(){view='qr';m.innerHTML='<button onclick="openHotel(hid)">Wapas</button><p>Screenshot lekar print karein.</p>'+tables.map(t=>`<div class=box><b>Table ${t.n}</b><div id=qr${t.n}></div></div>`).join('');tables.forEach(t=>new QRCode($('#qr'+t.n),{text:`${location.origin}${location.pathname}?h=${hid}&k=${t.key}`,width:220,height:220}))}
+Q.get('k')?customer():auth.onAuthStateChanged(u=>u?start(u):login());
+</script>
